@@ -1,4 +1,4 @@
-.PHONY: help install run test lint format clean
+.PHONY: help install run test lint format build clean
 
 PY := .venv/bin/python
 PIP := .venv/bin/pip
@@ -14,7 +14,7 @@ run: ## start the development server
 	.venv/bin/flask --app app run --debug
 
 test: ## run the test suite
-	$(PY) -m pytest -q
+	$(PY) -m pytest --cov=app --cov-branch --cov-report=term-missing --cov-fail-under=80
 
 lint: ## run static checks
 	.venv/bin/ruff check app tests && .venv/bin/black --check app tests
@@ -24,3 +24,6 @@ format: ## format and fix Python files
 
 clean: ## remove virtual environment and caches
 	rm -rf .venv .pytest_cache .ruff_cache **/__pycache__
+
+build: lint test ## run quality checks and build the wheel
+	$(PY) -m build
