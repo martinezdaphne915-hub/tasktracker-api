@@ -4,3 +4,12 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .env
+
+# Test coverage
+.coverage
+htmlcov/
+
+# Python build artifacts
+build/
+dist/
+*.egg-info/
